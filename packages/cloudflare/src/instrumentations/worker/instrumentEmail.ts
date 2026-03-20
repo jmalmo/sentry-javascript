@@ -13,6 +13,7 @@ import { getFinalOptions } from '../../options';
 import { addCloudResourceContext } from '../../scope-utils';
 import { init } from '../../sdk';
 import { instrumentContext } from '../../utils/instrumentContext';
+import { instrumentEnv } from './instrumentEnv';
 
 /**
  * Core email handler logic - wraps execution with Sentry instrumentation.
@@ -72,6 +73,7 @@ export function instrumentExportedHandlerEmail<T extends ExportedHandler<any, an
       const [emailMessage, env, ctx] = args;
       const context = instrumentContext(ctx);
       args[2] = context;
+      args[1] = instrumentEnv(env);
 
       const options = getFinalOptions(optionsCallback(env), env);
 

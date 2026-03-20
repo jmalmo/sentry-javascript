@@ -7,6 +7,7 @@ import { getFinalOptions } from '../../options';
 import { addCloudResourceContext } from '../../scope-utils';
 import { init } from '../../sdk';
 import { instrumentContext } from '../../utils/instrumentContext';
+import { instrumentEnv } from './instrumentEnv';
 
 /**
  * Core tail handler logic - wraps execution with Sentry instrumentation.
@@ -49,6 +50,7 @@ export function instrumentExportedHandlerTail<T extends ExportedHandler<any, any
       const [, env, ctx] = args;
       const context = instrumentContext(ctx);
       args[2] = context;
+      args[1] = instrumentEnv(env);
 
       const options = getFinalOptions(optionsCallback(env), env);
 
